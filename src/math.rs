@@ -133,8 +133,9 @@ pub fn normalize_f32(x: &mut [f32]) {
         let norm = dot_product_f32(x, x).sqrt();
 
         if norm > 0.0 {
-            for i in 0..x.len() {
-                x[i] /= norm;
+            let inv_norm = 1.0 / norm;
+            for xi in x.iter_mut() {
+                *xi *= inv_norm;
             }
         }
     }
